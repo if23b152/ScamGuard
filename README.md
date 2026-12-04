@@ -69,34 +69,17 @@ Sensoren melden nur Ereignisse („AnyDesk gestartet“, „Bank-Domain geöffne
 | Online-Banking während der Sitzung | +40 | 115 | **Stufe 2:** Stopp + Alarm |
 
 - **Stufe 1** – Vollbild-Hinweis: „Kennst du die Person am Telefon persönlich? Microsoft, Banken und die Polizei rufen niemals an und verlangen Fernzugriff.“ Knöpfe: *Vertrauensperson anrufen* / *Ja, das ist meine Familie*.
-- **Stufe 2** – Das Fernwartungsprogramm wird eingefroren und vom Netz getrennt (Windows Filtering Platform), die Vertrauensperson wird alarmiert. Freigabe nur durch sie, nicht am PC selbst.
+- **Stufe 2** – Das Fernwartungsprogramm wird eingefroren und vom Netz getrennt (zuerst über die Windows-Firewall, später über eigene WFP-Filter – siehe [E3](docs/entscheidungen.md#e3--netztrennung-zuerst-windows-firewall-api-später-wfp-vorgeschlagen)), die Vertrauensperson wird alarmiert. Freigabe nur durch sie, nicht am PC selbst.
 
 ## Roadmap
 
-**Phase 1 – MVP**
-- [ ] Sensor Fernzugriff (AnyDesk, TeamViewer, Quick Assist u. a.)
-- [ ] Allowlist für erlaubte Helfer
-- [ ] Alarm an Vertrauensperson über ntfy
-- [ ] Testumgebung mit zwei Windows-VMs
+- [ ] **Phase 0 – Grundlagen:** Testumgebung, technische Machbarkeit je Werkzeug, nachgestellte Betrugs- und Hilfe-Abläufe
+- [ ] **Phase 1 – MVP:** Risiko-Engine, Sensor Fernzugriff, Stufe-1-Warnung, Alarm über ntfy
+- [ ] **Phase 2 – Begleit-App und Stufe 2:** Kopplung, Helfer-Fenster, Einfrieren + Netzsperre, Freigabe
+- [ ] **Phase 3 – Härtung:** Manipulationsschutz, Sensor Befehle, signierte Updates, Code-Signing
+- [ ] **Phase 4 – Praxis und Partner:** Pilot mit Familien, Browser-Add-on, Watchlist Internet / ÖIAT, Netidee
 
-**Phase 2 – Risiko-Engine**
-- [ ] Punktesystem mit Zeitfenster
-- [ ] Regelformat (YAML)
-- [ ] Vollbild-Warnung (Stufe 1)
-- [ ] Sitzung einfrieren + Netztrennung (Stufe 2)
-- [ ] Freigabe-Ablauf über die Vertrauensperson
-
-**Phase 3 – Weitere Sensoren und Schutz**
-- [ ] Sensor Befehle (Ereignisanzeige, CMD usw.)
-- [ ] Sensor Bildschirm (Schwarzbild, Overlay)
-- [ ] Manipulationsschutz (Deinstallation nur mit Freigabe)
-- [ ] Signierte Regel-Updates
-
-**Phase 4 – Browser und Partner**
-- [ ] Browser-Add-on (Scareware, Banking während Sitzung)
-- [ ] Kalibrierung der Punktwerte mit nachgestellten Betrugsabläufen
-- [ ] Gespräche mit Watchlist Internet / ÖIAT
-- [ ] Förderantrag bei Netidee
+Details und Abnahmekriterien: [docs/roadmap.md](docs/roadmap.md)
 
 ## Konzept-Dokumente
 
