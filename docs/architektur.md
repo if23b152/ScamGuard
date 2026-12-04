@@ -21,9 +21,11 @@ flowchart LR
     subgraph US["Benutzersitzung"]
         UI[ScamGuard-Oberfläche<br/>Tray-Icon · Warnungen · Einrichtung]
         EXT[Browser-Add-on<br/>optional, Phase 4]
+        NMH[Native-Messaging-Host<br/>kleines Relay-Programm]
     end
     SVC <-- Named Pipe<br/>ACL: nur SYSTEM + angemeldeter Benutzer --> UI
-    EXT -- Native Messaging --> UI
+    EXT -- Native Messaging --> NMH
+    NMH -- Named Pipe --> UI
     SVC -- verschlüsselt über ntfy --> PH[Handy der Vertrauensperson<br/>Web-App / PWA]
     PH -- signierte Freigabe über ntfy --> SVC
 ```
@@ -33,7 +35,7 @@ flowchart LR
 | **Dienst** | SYSTEM, Autostart, Wiederherstellung „Neustart“ | Sensoren, Engine, Einfrieren/Netztrennung, Alarm, Manipulationsschutz |
 | **Oberfläche** | angemeldeter Benutzer | Warnungen anzeigen, Knöpfe, Einrichtungsassistent. Hat **keine** Rechte, etwas freizugeben. |
 | **Begleit-App** | Browser auf dem Handy der Vertrauensperson | Alarme empfangen, Freigabe signieren, Helfer-Fenster öffnen (siehe [vertrauensperson.md](vertrauensperson.md)) |
-| **Browser-Add-on** | Browser | optional, nur Zusatzsignale (Scareware-Vollbild). Banking-Erkennung geht auch ohne, siehe [signale.md](signale.md). |
+| **Browser-Add-on** | Browser | optional, nur Zusatzsignale (Scareware-Vollbild). Banking-Erkennung geht auch ohne, siehe [signale.md](signale.md). Der Browser startet für Native Messaging ein eigenes kleines Host-Programm; das leitet nur an die Oberfläche weiter. |
 
 Wichtig: Die Oberfläche darf **nichts** entscheiden. Wenn ein Betrüger sie beendet, läuft der Schutz weiter; der Dienst startet sie neu.
 
