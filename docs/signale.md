@@ -13,7 +13,7 @@ Das wichtigste Signal. Ohne aktive fremde Fernsitzung gibt es keine Stufe 2.
 | Remote-Tool gestartet | ETW `Microsoft-Windows-Kernel-Process` (Prozessstart) + Signaturprüfung | +20 | mittel (Enkel hilft) |
 | Remote-Tool neu installiert / heruntergeladen | Prozessstart aus `Downloads`, `%TEMP%` oder Erstausführung | +15 | mittel |
 | **Eingehende Sitzung aktiv** | Netzverbindung des Tools zu bekannten Relay-Domains (DNS-ETW) + werkzeugspezifische Hinweise (Log-Dateien, Fensterklassen) **⚠ prüfen je Werkzeug** | +30 | niedrig, wenn Allowlist gepflegt |
-| Windows-RDP-Sitzung von außen | `WTSRegisterSessionNotification` / Sitzungstyp RDP | +30 | niedrig bei Privat-PCs |
+| Windows-RDP-Sitzung von außen | `WTSRegisterSessionNotification` / Sitzungstyp RDP | +30 | niedrig bei Privat-PCs. Nur Pro/Enterprise – Windows Home nimmt keine eingehenden RDP-Sitzungen an |
 | Quick Assist aktiv | Prozess `QuickAssist.exe` + DNS auf `remoteassistance.support.services.microsoft.com` **⚠ prüfen** | +30 | niedrig |
 
 Erste Werkzeugliste (Katalog als Datei in `ScamGuard.Rules`): AnyDesk, TeamViewer (inkl. QuickSupport), Quick Assist, UltraViewer, RustDesk, Supremo, ScreenConnect/ConnectWise, LogMeIn Rescue, Splashtop SOS, Zoho Assist, AeroAdmin, Ammyy Admin. Scammer weichen auf weniger bekannte Tools aus – deshalb muss der Katalog per signiertem Update erweiterbar sein.
@@ -27,11 +27,11 @@ Scammer zeigen fast immer dasselbe „Beweis-Theater“. Gut dokumentiert in öf
 | Ereignis | Erkennung | Punkte | Bemerkung |
 |---|---|---|---|
 | Ereignisanzeige (`eventvwr.exe`) während Fernsitzung | Prozessstart | +15 | „Sehen Sie die roten Fehler? Das sind Hacker.“ |
-| `cmd.exe` mit `tree`, `netstat`, `dir /s` | Prozessstart + Kommandozeile (nur gegen Musterliste, nicht speichern) | +15 | gefälschter „Scan“ |
-| `msconfig`, `services.msc`, `syskey` | Prozessstart | +10 | „gestoppte Dienste = Virus“ |
-| Notepad / Wordpad mit Tippen während Sitzung | Prozessstart | +5 | Scammer „schreibt“ der Oma etwas; schwaches Signal |
+| `tree`, `netstat` aus einer Konsole | Prozessstart von `tree.com` / `netstat.exe` mit Elternprozess `cmd.exe` oder `powershell.exe`; Kommandozeile nur gegen Musterliste, nicht speichern | +15 | gefälschter „Scan“. **Grenze:** `dir /s` ist ein eingebauter cmd-Befehl und startet keinen Prozess – in einem offenen cmd-Fenster getippt, ist er nicht sichtbar (nur bei `cmd /c …`) |
+| `msconfig`, `services.msc` | Prozessstart | +10 | „gestoppte Dienste = Virus“. (`syskey` gibt es seit Windows 10 1709 nicht mehr – für Win 10/11 irrelevant) |
+| Notepad während Sitzung gestartet | Prozessstart (was getippt wird, wird **nicht** mitgelesen) | +5 | Scammer „schreibt“ der Oma etwas; schwaches Signal |
 | Bildschirm schwarz / Privatsphäre-Modus | Werkzeug-spezifisch (Treiber, Anzeigekonfiguration) **⚠ prüfen** | +40 | sehr starkes Signal: Opfer soll nicht sehen, was passiert |
-| Mausbewegung ohne lokale Eingabe | Flag `LLKHF_INJECTED` an Low-Level-Hook – **nur zählen, keine Inhalte** | +10 | Datenschutz-sensibel, optional |
+| Mausbewegung ohne lokale Eingabe | Maus-Hook (`WH_MOUSE_LL`), Flag `LLMHF_INJECTED` – **nur zählen, keine Koordinaten, kein Tastatur-Hook**. Läuft in der Oberfläche (Benutzersitzung), nicht im Dienst (Session 0). **⚠ prüfen:** setzen alle Werkzeuge das Flag? | +10 | optional; Tastatureingaben werden nie erfasst |
 
 Alle Befehls-Signale zählen **nur während aktiver Fernsitzung** voll. Ohne Sitzung: 0 Punkte (ein Technik-Hobbyist öffnet auch mal die Ereignisanzeige).
 
