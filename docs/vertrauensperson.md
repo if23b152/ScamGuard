@@ -17,6 +17,14 @@ Alles, was den Schutz lockert (Freigabe, Helfer-Fenster, Deinstallation), muss v
    - der **öffentliche Schlüssel** (Ed25519) der Vertrauensperson. Der private Schlüssel bleibt im Handy-Browser.
 5. Optional: zweite Vertrauensperson auf dieselbe Weise.
 
+### ⚠ Schlüsselverlust und iPhone
+
+Liegt der private Schlüssel nur im Browser-Speicher, kann er verloren gehen – dann ist keine Freigabe mehr möglich:
+
+- **iOS/Safari** löscht Speicher von Webseiten nach 7 Tagen ohne Nutzung, wenn die Seite **nicht** zum Home-Bildschirm hinzugefügt wurde. Web-Push gibt es auf iOS ebenfalls nur für installierte Web-Apps (ab iOS 16.4).
+- Deshalb: Installation als PWA bei der Kopplung **verpflichtend** (der Assistent prüft das), Schlüssel als nicht exportierbarer WebCrypto-Schlüssel in IndexedDB.
+- **Wiederherstellung:** Neu-Kopplung darf nie allein am PC möglich sein (sonst koppelt der Betrüger sein eigenes Handy). Vorschlag: Neu-Kopplung muss von der zweiten Vertrauensperson bestätigt werden; gibt es nur eine, per ausgedrucktem Wiederherstellungs-Code aus der Ersteinrichtung. **Offen.**
+
 Warum eine Web-App statt nur ntfy-Benachrichtigungen? ntfy-Aktionsknöpfe können nichts signieren. Ohne Signatur könnte jeder, der das Thema kennt, eine Freigabe schicken.
 
 ## Alarm
