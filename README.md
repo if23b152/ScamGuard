@@ -98,14 +98,25 @@ Sensoren melden nur Ereignisse („AnyDesk gestartet“, „Bank-Domain geöffne
 - [ ] Gespräche mit Watchlist Internet / ÖIAT
 - [ ] Förderantrag bei Netidee
 
+## Konzept-Dokumente
+
+| Dokument | Inhalt |
+|---|---|
+| [Architektur](docs/architektur.md) | Dienst + Oberfläche, Ereignisformat, Risiko-Engine, Reaktionen |
+| [Signalkatalog](docs/signale.md) | Was erkannt wird, wie, mit welchem Fehlalarm-Risiko |
+| [Vertrauensperson](docs/vertrauensperson.md) | Kopplung per QR, verschlüsselter Alarm, signierte Freigabe, Helfer-Fenster |
+| [Bedrohungsmodell](docs/bedrohungsmodell.md) | Angreifertypen, Manipulationsschutz, Datenschutz, Grenzen |
+| [Entscheidungen](docs/entscheidungen.md) | Sprache, Lizenz, Alarmkanal, Code-Signing, Name |
+| [Roadmap](docs/roadmap.md) | Phasen mit Abnahmekriterien |
+
 ## Noch offen
 
-- **Projektname:** TBD
-- **Lizenz:** TBD (Kandidaten: GPL-3.0 oder AGPL-3.0)
-- **Programmiersprache:** Rust oder C# – TBD
+- **Projektname:** TBD – „ScamGuard“ ist mehrfach vergeben, siehe [E7](docs/entscheidungen.md#e7--projektname-offen)
+- **Lizenz:** Vorschlag GPL-3.0, Kataloge CC0 ([E2](docs/entscheidungen.md))
+- **Programmiersprache:** Vorschlag C# / .NET ([E1](docs/entscheidungen.md))
 - **Fehlalarme:** Punktwerte müssen kalibriert werden, damit echte Familien-Hilfe nicht gestört wird.
-- **Technisch zu testen:** Quick Assist (Store-App/WebView2), Fernsteuerung direkt im Browser, Abbruch laufender IPv6/UDP-Verbindungen.
-- **Code-Signing:** Zertifikat kostet Geld – Finanzierung ist zu klären.
+- **Technisch zu testen:** Erkennung „aktive eingehende Sitzung“ je Werkzeug, Quick Assist (Store-App/WebView2), Fernsteuerung direkt im Browser, DNS-over-HTTPS, Abbruch laufender IPv6/UDP-Verbindungen.
+- **Code-Signing:** Vorschlag SignPath Foundation (kostenlos für Open Source, [E6](docs/entscheidungen.md))
 
 ## Mitmachen
 
