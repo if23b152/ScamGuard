@@ -1,4 +1,4 @@
-# ScamGuard *(Arbeitstitel)*
+# ScamGuard
 
 > **Status: Konzeptphase.** Es gibt noch keine lauffähige Software – dieses Repository beschreibt, was gebaut werden soll.
 
