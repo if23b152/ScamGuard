@@ -8,7 +8,8 @@
 - [ ] **Technische Machbarkeit pro Werkzeug** (kleine Wegwerf-Skripte erlaubt): Lässt sich bei AnyDesk, TeamViewer, Quick Assist eine *aktive eingehende Sitzung* zuverlässig erkennen? Ergebnis als Tabelle in `docs/`
 - [ ] Prüfen: DNS-Client-ETW liefert Bank-Domains zuverlässig? Was passiert bei DoH?
 - [ ] 5 Betrugsabläufe nachstellen (orientiert an öffentlichen Scambaiting-Aufnahmen) und 3 echte Familien-Hilfe-Abläufe → als Ereignis-Logs festhalten (`tests/szenarien/`)
-- [ ] Entscheidungen E1–E2 festzurren, LICENSE-Datei anlegen
+- [x] Lizenz festlegen (E2: GPL-3.0), LICENSE-Datei anlegen
+- [ ] Programmiersprache festlegen (E1)
 
 **Fertig, wenn:** klar ist, welche Signale technisch funktionieren, und es Testszenarien gibt.
 

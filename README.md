@@ -95,7 +95,7 @@ Details und Abnahmekriterien: [docs/roadmap.md](docs/roadmap.md)
 ## Noch offen
 
 - **Projektname:** TBD – „ScamGuard“ ist mehrfach vergeben, siehe [E7](docs/entscheidungen.md#e7--projektname-offen)
-- **Lizenz:** Vorschlag GPL-3.0, Kataloge CC0 ([E2](docs/entscheidungen.md))
+- **Lizenz der Kataloge:** Vorschlag CC0 ([E2](docs/entscheidungen.md)) – der Code selbst steht fest unter GPL-3.0
 - **Programmiersprache:** Vorschlag C# / .NET ([E1](docs/entscheidungen.md))
 - **Fehlalarme:** Punktwerte müssen kalibriert werden, damit echte Familien-Hilfe nicht gestört wird.
 - **Technisch zu testen:** Erkennung „aktive eingehende Sitzung“ je Werkzeug, Quick Assist (Store-App/WebView2), Fernsteuerung direkt im Browser, DNS-over-HTTPS, Abbruch laufender IPv6/UDP-Verbindungen.
@@ -116,6 +116,10 @@ Das Projekt steht ganz am Anfang. Besonders willkommen sind:
 - **Kein Cloud-Dienst, kein Abo.**
 - **Kein Schutz** vor Betrug, der komplett ohne PC abläuft (z. B. reine Telefon-Überweisungsbetrüge).
 - Das Tool kann **keinen vollständigen Schutz garantieren**. Im Zweifel gilt immer: auflegen und bei der Bank oder Polizei selbst zurückrufen.
+
+## Lizenz
+
+[GPL-3.0](LICENSE)
 
 ## Quellen
 

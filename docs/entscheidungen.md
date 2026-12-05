@@ -14,7 +14,9 @@ Jede Entscheidung: Kontext → Vorschlag → Begründung. Status **vorgeschlagen
 - **Mitwirkende:** In Österreich/Deutschland (FH, Lehre, Behörden) ist C# verbreiteter.
 - Rust wäre bei Speichersicherheit und kleinen Binaries im Vorteil – für dieses Projekt zählt aber Entwicklungstempo mehr. Die Engine ist eine eigenständige Bibliothek und könnte später portiert werden.
 
-## E2 – Lizenz: GPL-3.0 (vorgeschlagen)
+## E2 – Lizenz: GPL-3.0 (beschlossen)
+
+Der Code steht unter **GPL-3.0** (siehe [LICENSE](../LICENSE)). Die CC0-Lizenz für die Kataloge (unten) ist weiterhin nur ein Vorschlag.
 
 AGPL-3.0 schützt vor allem gegen Betreiber von **Netzdiensten**, die Code nicht herausgeben. ScamGuard ist ein Desktop-Programm, die AGPL bringt hier keinen zusätzlichen Schutz, schreckt aber manche Mitwirkende ab. GPL-3.0 verhindert ausreichend, dass jemand eine geschlossene Bezahlversion daraus macht.
 
